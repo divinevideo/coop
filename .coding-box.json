@@ -1,0 +1,89 @@
+{
+  "stack": "node",
+  "instance": "standard-4",
+  "setup": [
+    "npm --prefix client ci --ignore-scripts",
+    "npm --prefix server ci --ignore-scripts",
+    "npm --prefix db ci --ignore-scripts",
+    "npm --prefix migrator ci --ignore-scripts"
+  ],
+  "checks": [
+    {
+      "name": "client-lint",
+      "command": "npm --prefix client run lint",
+      "paths": [
+        "client/**"
+      ],
+      "timeoutMs": 300000
+    },
+    {
+      "name": "client-test",
+      "command": "npm --prefix client test -- --run src/components/ConcordEnforcementStatus.test.tsx src/components/DiscordGuildConfirmation.test.tsx src/components/ItemAction.roomRecovery.test.tsx src/components/roomOperation.test.ts src/requestRetryLink.test.ts src/webpages/dashboard/mrt/manual_review_job/ManualReviewJobReview.test.tsx",
+      "paths": [
+        "client/**"
+      ],
+      "kind": "unit",
+      "timeoutMs": 300000
+    },
+    {
+      "name": "server-typecheck",
+      "command": "npm --prefix server run typecheck",
+      "paths": [
+        "server/**"
+      ],
+      "timeoutMs": 300000
+    },
+    {
+      "name": "server-lint",
+      "command": "npm --prefix server run lint",
+      "paths": [
+        "server/**"
+      ],
+      "timeoutMs": 300000
+    },
+    {
+      "name": "db-typecheck",
+      "command": "npm --prefix db run typecheck",
+      "paths": [
+        "db/**"
+      ],
+      "timeoutMs": 180000
+    },
+    {
+      "name": "migrator-typecheck",
+      "command": "npm --prefix migrator run typecheck",
+      "paths": [
+        "migrator/**"
+      ],
+      "timeoutMs": 180000
+    }
+  ],
+  "rules": [
+    {
+      "path": ".coding-box/rules.md",
+      "paths": [
+        "client/**",
+        "server/**",
+        "db/**",
+        "migrator/**"
+      ],
+      "description": "Multi-package Node/TypeScript layout, offline checks, and Docker-Compose CI boundaries for coop."
+    }
+  ],
+  "protectedTestPaths": [
+    "client/package.json",
+    "client/package-lock.json",
+    "server/package.json",
+    "server/package-lock.json",
+    "db/package.json",
+    "db/package-lock.json",
+    "migrator/package.json",
+    "migrator/package-lock.json",
+    "client/src/components/ConcordEnforcementStatus.test.tsx",
+    "client/src/components/DiscordGuildConfirmation.test.tsx",
+    "client/src/components/ItemAction.roomRecovery.test.tsx",
+    "client/src/components/roomOperation.test.ts",
+    "client/src/requestRetryLink.test.ts",
+    "client/src/webpages/dashboard/mrt/manual_review_job/ManualReviewJobReview.test.tsx"
+  ]
+}
