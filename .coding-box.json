@@ -2,6 +2,7 @@
   "stack": "node",
   "instance": "standard-4",
   "setup": [
+    "npm ci --ignore-scripts",
     "npm --prefix client ci --ignore-scripts",
     "npm --prefix server ci --ignore-scripts",
     "npm --prefix db ci --ignore-scripts",
@@ -9,52 +10,45 @@
   ],
   "checks": [
     {
+      "name": "prettier",
+      "command": "npm run prettier",
+      "timeoutMs": 180000
+    },
+    {
       "name": "client-lint",
       "command": "npm --prefix client run lint",
-      "paths": [
-        "client/**"
-      ],
+      "paths": ["client/**"],
       "timeoutMs": 300000
     },
     {
       "name": "client-test",
       "command": "npm --prefix client test -- --run src/components/ConcordEnforcementStatus.test.tsx src/components/DiscordGuildConfirmation.test.tsx src/components/ItemAction.roomRecovery.test.tsx src/components/roomOperation.test.ts src/requestRetryLink.test.ts src/webpages/dashboard/mrt/manual_review_job/ManualReviewJobReview.test.tsx",
-      "paths": [
-        "client/**"
-      ],
+      "paths": ["client/**"],
       "kind": "unit",
       "timeoutMs": 300000
     },
     {
       "name": "server-typecheck",
       "command": "npm --prefix server run typecheck",
-      "paths": [
-        "server/**"
-      ],
+      "paths": ["server/**"],
       "timeoutMs": 300000
     },
     {
       "name": "server-lint",
       "command": "npm --prefix server run lint",
-      "paths": [
-        "server/**"
-      ],
+      "paths": ["server/**"],
       "timeoutMs": 300000
     },
     {
       "name": "db-typecheck",
       "command": "npm --prefix db run typecheck",
-      "paths": [
-        "db/**"
-      ],
+      "paths": ["db/**"],
       "timeoutMs": 180000
     },
     {
       "name": "migrator-typecheck",
       "command": "npm --prefix migrator run typecheck",
-      "paths": [
-        "migrator/**"
-      ],
+      "paths": ["migrator/**"],
       "timeoutMs": 180000
     }
   ],
@@ -65,20 +59,39 @@
         "client/**",
         "server/**",
         "db/**",
-        "migrator/**"
+        "migrator/**",
+        "divine/**",
+        "package.json",
+        "package-lock.json",
+        ".prettierrc",
+        ".prettierignore"
       ],
-      "description": "Multi-package Node/TypeScript layout, offline checks, and Docker-Compose CI boundaries for coop."
+      "description": "Multi-package Node/TypeScript layout, offline checks, Concord room routes, human-approval boundaries, and CI boundaries for coop."
     }
   ],
   "protectedTestPaths": [
+    "package.json",
+    "package-lock.json",
+    ".prettierrc",
+    ".prettierignore",
     "client/package.json",
     "client/package-lock.json",
+    "client/tsconfig.json",
+    "client/eslint.config.mjs",
+    "client/.eslintrc.cjs",
+    "client/vite.config.ts",
+    "client/src/setupTests.ts",
     "server/package.json",
     "server/package-lock.json",
+    "server/tsconfig.json",
+    "server/eslint.config.mjs",
+    "server/.eslintrc.cjs",
     "db/package.json",
     "db/package-lock.json",
+    "db/tsconfig.json",
     "migrator/package.json",
     "migrator/package-lock.json",
+    "migrator/tsconfig.json",
     "client/src/components/ConcordEnforcementStatus.test.tsx",
     "client/src/components/DiscordGuildConfirmation.test.tsx",
     "client/src/components/ItemAction.roomRecovery.test.tsx",
